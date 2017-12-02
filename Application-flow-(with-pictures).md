@@ -10,4 +10,4 @@ This rough version of the application also requires it's users to be quite knowl
 ![Successful vote](https://i.imgur.com/j7KTkWt.png)
 ![Attempt at double voting](https://i.imgur.com/9eDHhhJ.png)
 
-![Transaction before getting mined](https://imgur.com/sWx9asX)
+![Transaction before getting mined](https://i.imgur.com/sWx9asX.png)
