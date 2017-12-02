@@ -1,0 +1,14 @@
+## Welcome to the blockchain-votesystem wiki!
+
+This project was created as part of the course [IS-308](https://www.uia.no/en/studieplaner/topic/IS-308-1) offered by University of Agder. Here we as students could our self choose what kind of internet technology we wanted to focus on during the project phase of the course.
+
+In this wiki we will focus on the following aspects of the project:
+- Application flow (with pictures)
+- Technical aspects: How the project works
+- Weaknesses and potential improvements
+- Why we chose this project
+- Open democracy, any point?
+- Why use this technology
+- Ethereum vs private blockchain
+- Similar projects
+
