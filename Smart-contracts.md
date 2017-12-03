@@ -1,6 +1,6 @@
 This application is based upon two smart contracts, Election and Voter. These are written in the contract language Solidity.
 ## Voter
-As the name might imply the Voter contract contains all the logic related to Voter. The voter contract was created to ensure that every voter is who they say they are. This can actually be solved in multiple ways, but by having a contract for Voter alone makes it easier to verify who's allowed to vote in advance of the election/elections.
+As the name might imply the Voter contract contains all the logic related to Voter. The voter contract was created to ensure that every voter is who they say they are. This can actually be solved in multiple ways, but by having a contract for Voter makes it easier to verify who's allowed to vote in advance of the election/elections.
 
 ## Election
 Contains the state of the election, this includes candidates, valid voters, who has voted, how long until the election expires. The way Election keeps track on who's valid voters is by taking an array of Voter addresses as a constructor parameter.
