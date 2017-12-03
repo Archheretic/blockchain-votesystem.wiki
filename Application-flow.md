@@ -1,13 +1,57 @@
+## Intro
 As can be seen in the pictures, there hasn't been put much work into styling the application.
-This rough version of the application also requires it's users to be quite knowledgeable about how the application and the blockchain works.
- 
-![Main menu](https://i.imgur.com/vwCWXkw.png)
-![Registering new voter](https://i.imgur.com/5PRndbx.png)
-![Voter contract on blockchain](https://i.imgur.com/QzfCeqP.png)
-![Registering new election](https://i.imgur.com/vcQIBbX.png)
-![Election contract on blockchain](https://i.imgur.com/9M5QbRS.png)
-![Vote in election](https://i.imgur.com/pJPtZ5Z.png)
-![Successful vote](https://i.imgur.com/j7KTkWt.png)
-![Attempt at double voting](https://i.imgur.com/9eDHhhJ.png)
+This application is just a rough proof of concept to show the dynamics of how a blockchain based vote system can work. Many obvious changes to the application would need to be implemented before it could go into production.
 
+One of the most interesting design decisions is that the host of this web server is also the wallet provider for this whole application. This is something we will address further in "Weaknesses and potential improvements". 
+## The application flow
+
+![Main menu](https://i.imgur.com/vwCWXkw.png)
+
+In the main menu the user is prompted with four choices.
+In this prototype all of these choices are open for all users that access the web page.  
+
+![Registering new voter](https://i.imgur.com/5PRndbx.png)
+The first step would be to register voters.
+Here the user must write his/hers ssn, and a chosen password. In a real application this page would of course not work like it does here, the credentials would have been verified by [http://eid.difi.no/en/minid](MinID) or something similar. The ssn and password combination is really just something we did to get a unique combination.
+More on ssn, password and unique combination can be read "HERE"
+
+When the user clicks submit the user is given an alert message that contains an url to this particular blockchain transaction (tx) address.  
+It's important that the user saves this address, because it contains information needed for voting. 
+
+![Voter contract tx on blockchain](https://i.imgur.com/QzfCeqP.png)
+Here is picture of the tx on the blockchain, if you are interested you can explore it further [here](0x9c332d73ae312daf240772fe5a93c78c6c8c0390f646c6ffca4577df515488ba)
+
+![Registering new election](https://i.imgur.com/vcQIBbX.png)
+When registering a new election the user has to provide the block number that correlates to the time of when the application opened up for voter registration. The way this works behind the scenes is that the application loops through every single blockchain block between the start block and the end block. During this loop the application is looking for tx done from the wallet address used by this application. When it finds a tx it checks if it contains a contract. If it does it checks if the checksum of this contracts bytecode matches that of the Voter contract, it will then store the contracts address in an array. This array is used as a parameter into the Election contract and only Voters that vote from these addresses are considered valid voters. 
+
+When the user has filled in all the required information and clicks submit, the user will yet again get an alert message that contains the tx address. It is really important that the user go into this tx and retrieves the contract address, because this needs to be distributed to the users somehow so they can vote.
+
+
+![Election contract on blockchain](https://i.imgur.com/9M5QbRS.png)
+Here a picture of the election contract tx on the blockchain, if you are interested you can explore it further [here](https://ropsten.etherscan.io/tx/0xd0b5f8bb57d69064fca992c5b8851b3ae0a194616c75655ee56815824d85a639)
+
+![Before submitting election contract address](https://i.imgur.com/xFvD42F.png)
+To vote in the election the voters needs to submit the contract address of the election they want to vote on.
+
+![Vote in election](https://i.imgur.com/pJPtZ5Z.png)
+When the election contract is submitted they will get up the list of candidates they can vote on. To vote they need to include all their credentials including the address of their voter contract. 
+
+![Successful vote](https://i.imgur.com/j7KTkWt.png)
+Here is a picture of a successful vote, if you are interested you can explore it further [here](https://ropsten.etherscan.io/tx/0x16aa53c5d8f252c39de8c17e6e979ce9c2f47178ffeeac6e1f3bae2ade2edc95)
+
+
+![Attempt at double voting](https://i.imgur.com/9eDHhhJ.png)
+Here is an example of an unsuccessful vote, in this case the voter tried to double vote. You can explore it further [here](https://ropsten.etherscan.io/tx/0x56192c83a950b65420f4ab01c9a9ed2be7572a535cb7ac2b2db2bcbc40542056)
+
+![Election results](https://i.imgur.com/c5UICrS.png)
+To see the election results the user has to submit the election contract address, when that's done the results will show up. An interesting note is that there is no restriction in the Election contract on when its possible to see the election results. To do that you would actually need to encrypt the result data in the election contract, and by doing that it could certainly amount quite a bit of distrust (![more on public and private data in smart contracts](http://solidity.readthedocs.io/en/develop/contracts.html#visibility-and-getters)). Due to this it's possible to see the results long before the election is over. If this is a good or bad thing is of course up to discussion, but it would certainly change the voting dynamics...
+
+Here is an unrelated example of how a transaction looks before it has been put into a block by a miner.
 ![Transaction before getting mined](https://i.imgur.com/sWx9asX.png)
+
+
+This rough version of the application also requires it's users to be quite knowledgeable about how the application and the blockchain works.
+
+, where there need to be some restrictions so each person is verified before they can create a Voter contract.
+
+ due to the design choice of only have one wallet address connected to this application, only service provider should be able to register  
