@@ -11,7 +11,7 @@ In the main menu the user is prompted with four choices.
 In this prototype all of these choices are open for all users that access the web page.  
 
 ![Registering new voter](https://i.imgur.com/5PRndbx.png)
-The first step would be to register voters.
+The first step would be to register as voter.
 Here the user must write his/hers ssn, and a chosen password. In a real application this page would of course not work like it does here, the credentials would have been verified by [http://eid.difi.no/en/minid](MinID) or something similar. The ssn and password combination is really just something we did to get a unique combination.
 More on ssn, password and unique combination can be read "HERE"
 
@@ -36,6 +36,8 @@ To vote in the election the voters needs to submit the contract address of the e
 ![Vote in election](https://i.imgur.com/pJPtZ5Z.png)
 When the election contract is submitted they will get up the list of candidates they can vote on. To vote they need to include all their credentials including the address of their voter contract. 
 
+Behind the scenes this application calls the Voter contract function vote(bytes32 candidate, address electionContract, string voterHash) in the Voter contracts. Before the actual vote is cast the Voter contract checks that the voterhash provided by the application matches that of the voter, and that the wallet address that calls this function is the same as the wallet address that created the Voter contract. If all of this is good, then this Voter contracts calls the Election contracts function voteForCandidate(bytes32 candidate). This time it's not the applications wallet address that is the sender, but the Voter contract address. The Election contract checks that the voter address is a valid voter in this election, if the election is still open for voting, that the candidate is valid, and that the voter hasn't already voted. 
+
 ![Successful vote](https://i.imgur.com/j7KTkWt.png)
 Here is a picture of a successful vote, if you are interested you can explore it further [here](https://ropsten.etherscan.io/tx/0x16aa53c5d8f252c39de8c17e6e979ce9c2f47178ffeeac6e1f3bae2ade2edc95)
 
@@ -44,14 +46,9 @@ Here is a picture of a successful vote, if you are interested you can explore it
 Here is an example of an unsuccessful vote, in this case the voter tried to double vote. You can explore it further [here](https://ropsten.etherscan.io/tx/0x56192c83a950b65420f4ab01c9a9ed2be7572a535cb7ac2b2db2bcbc40542056)
 
 ![Election results](https://i.imgur.com/c5UICrS.png)
-To see the election results the user has to submit the election contract address, when that's done the results will show up. An interesting note is that there is no restriction in the Election contract on when its possible to see the election results. To do that you would actually need to encrypt the result data in the election contract, and by doing that it could certainly amount quite a bit of distrust (![more on public and private data in smart contracts](http://solidity.readthedocs.io/en/develop/contracts.html#visibility-and-getters)). Due to this it's possible to see the results long before the election is over. If this is a good or bad thing is of course up to discussion, but it would certainly change the voting dynamics...
+To see the election results the user has to submit the election contract address, when that's done the results will show up. An interesting note is that there is no restriction in the Election contract on when its possible to see the election results. All state variables in a smart contract is view able by competent people, so by restricting the "getResults" function to only be callable after the election is completed would only make it harder for the common folks to review the ongoing election results (![more on public and private data in smart contracts](http://solidity.readthedocs.io/en/develop/contracts.html#visibility-and-getters)). It is however possible to encrypt the result data in the election contract, but if that isn't done correctly it could certainly create quite a bit of distrust in the election. We have not done enough research to know if this could be done in way that doesn't require trust in election providers. 
+
+Due to this it's possible to see the results long before the election is over. If this is a good or bad thing is of course up to discussion, but it would certainly change the voting dynamics...
 
 Here is an unrelated example of how a transaction looks before it has been put into a block by a miner.
 ![Transaction before getting mined](https://i.imgur.com/sWx9asX.png)
-
-
-This rough version of the application also requires it's users to be quite knowledgeable about how the application and the blockchain works.
-
-, where there need to be some restrictions so each person is verified before they can create a Voter contract.
-
- due to the design choice of only have one wallet address connected to this application, only service provider should be able to register  
