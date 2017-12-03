@@ -2,7 +2,7 @@
 As can be seen in the pictures, there hasn't been put much work into styling the application.
 This application is just a rough proof of concept to show the dynamics of how a blockchain based vote system can work. Many obvious changes to the application would need to be implemented before it could go into production.
 
-One of the most interesting design decisions is that the host of this web server is also the wallet provider for this whole application. This is something we will address further in "Weaknesses and potential improvements". 
+One of the most interesting design decisions is that the host of this web server is also the wallet provider for this entire application. This is something we will address further in "Weaknesses and potential improvements". 
 ## The application flow
 
 ![Main menu](https://i.imgur.com/vwCWXkw.png)
