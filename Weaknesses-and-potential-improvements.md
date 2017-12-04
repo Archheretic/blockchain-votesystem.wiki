@@ -6,7 +6,7 @@ One of the most interesting design decisions is that the host of this web server
 
 In many ways we could say that this system is a hybrid between the old client-server paradigm and a proper decentralized application (dapp). 
 
-## Trustless?
+## Trust-less?
 The perfect blockchain vote system should take trust completely out of the equation.
 
 The contracts bytecode is retrievable from the blockchain, so there should be no way to cheat by modifying the source code before publishing them to the blockchain. The functions for retrieving election results are open for everyone, and in reality all state variables are retrievable if you got the right competence. So it shouldn't be hard to check if there exists more or fewer valid voters in the system then the amount that is entitled to vote.   
@@ -33,6 +33,6 @@ The proper way to make a blockchain based vote system would be to truly embrace 
 The react client could still be served by a normal server, but preferably it should be served through theInterPlanetary File System (IPFS). In IPFS merkledag is the replacement of IP, and instead of going to a specific IP address, you retrieve the data (webpage client) through a unique hash that represent that specific data in the IPFS distributed network (https://www.youtube.com/watch?v=HUVmypx9HGI). Since the client code is open source people could also host it themselves, or simply create their own interfaces to interact with the smart contracts.
 
 In a system like this every user would need their own wallet address. In Norway a hardware wallet like [trezor](https://trezor.io/) could be issued in the same way that they issue passports. [These wallets can interface with the vote systems webpage client](https://blog.trezor.io/new-trezor-chrome-extension-re-enable-when-prompted-in-your-browser-5559d993a337). One huge risk with this system is that every voter is responsible for their own wallet, and once an Election contract is published on the blockchain, the list of valid voters should be immutable. This means that anyone that lose their wallets can't vote in that election. The alternative is having a backdoor into the Election contract that allows for manipulation of the validVoters array, this could however cause huge trust issues in the entire election.
-To prevent this it would need to be created good routines that voter population could follow to ensure that they have a safe/secure backup of their wallet that isn't compromiseable by others. 
+To prevent this good routines would need to be created, that the voter population could follow to ensure that they have safe/secure backups of their wallet that isn't compromise-able by others. 
 
-This is still not a trustless system, because the voter demographic still have to trust that their wallet address is marked as a valid voter address in the Election contract. Errors/cheating in this is fortunately very easy to discover, and if the Election contract had logic that made it possible to publish it in advance of the election then people could have time to verify that they was a valid voter in that Election.
+This is still not a trust-less system, because the voter demographic still have to trust that their wallet address is marked as a valid voter address in the Election contract. Errors/cheating in this is fortunately very easy to discover, and if the Election contract had logic that made it possible to publish it in advance of the election then people could have time to verify that they was a valid voter in that Election.
