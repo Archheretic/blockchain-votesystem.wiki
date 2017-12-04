@@ -1,6 +1,11 @@
 There are many ways to design a blockchain based voting system. 
 In this page we will explain the core design of our system and briefly explore another design that is more inline with the blockchain paradigm. 
 
+- [Our system](#our-system)
+    - [Trust-less?](#trust-less)
+    - [Secure?](#secure?)
+- [A proper dapp vote system](#a-proper-dapp-vote-system)
+
 # Our system
 One of the most interesting design decisions is that the host of this web server is also the sole wallet provider for this entire application. In some ways this makes the system a centralized voting application with decentralized storage. Only the host servers wallet is allowed to interact with the Voter contracts vote function. In that way only the host wallet can indirectly mutate the state of the Election contract. However no password are stored on the server application and it needs a users credentials to actually be able to vote through a Voter contract. 
 
