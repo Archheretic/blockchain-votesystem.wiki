@@ -5,7 +5,7 @@ This project was created as part of the course [IS-308](https://www.uia.no/en/st
 In this wiki we will focus on the following aspects of the project:
 - [Application flow (with pictures)](https://github.com/Archheretic/blockchain-votesystem/wiki/Application-flow) 
 - [The system: Weaknesses and potential improvements](https://github.com/Archheretic/blockchain-votesystem/wiki/The-system:-Weaknesses-and-potential-improvements)
-- Why we chose this project
+- [Why we chose this project](https://github.com/Archheretic/blockchain-votesystem/wiki/Why-we-chose-this-project)
 - Open democracy, any point?
 - Why use this technology
 - Ethereum vs private blockchain
