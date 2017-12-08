@@ -7,6 +7,6 @@ In this wiki we will focus on the following aspects of the project:
 - [The system: Weaknesses and potential improvements](https://github.com/Archheretic/blockchain-votesystem/wiki/The-system:-Weaknesses-and-potential-improvements)
 - [Why we chose this project](https://github.com/Archheretic/blockchain-votesystem/wiki/Why-we-chose-this-project)
 - [Why use this technology](https://github.com/Archheretic/blockchain-votesystem/wiki/Why-use-this-technology)
-- Ethereum vs private blockchain
+- [Ethereum Vs. Private Blockchain](https://github.com/Archheretic/blockchain-votesystem/wiki/Ethereum-Vs.-Private-Blockchain)
 - Similar projects
 - [References](https://github.com/Archheretic/blockchain-votesystem/wiki/References)
