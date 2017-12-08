@@ -8,5 +8,5 @@ In this wiki we will focus on the following aspects of the project:
 - [Why we chose this project](https://github.com/Archheretic/blockchain-votesystem/wiki/Why-we-chose-this-project)
 - [Why use this technology](https://github.com/Archheretic/blockchain-votesystem/wiki/Why-use-this-technology)
 - [Ethereum Vs. Private Blockchain](https://github.com/Archheretic/blockchain-votesystem/wiki/Ethereum-Vs.-Private-Blockchain)
-- Similar projects
+- [Similar projects](https://github.com/Archheretic/blockchain-votesystem/wiki/Similar-projects)
 - [References](https://github.com/Archheretic/blockchain-votesystem/wiki/References)
