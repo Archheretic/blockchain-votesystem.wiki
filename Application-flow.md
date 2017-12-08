@@ -15,7 +15,7 @@ The first step would be to register as voter.
 Here the user must write his/hers ssn, and a chosen password. 
 When the user clicks submit the user is given an alert message that contains an url to this particular blockchain transaction (tx) address. It's important that the user saves this address, because it contains information needed for voting. 
 
-In a real application, the voter registration would of course not work like it does here. The credentials would probably have been verified by [http://eid.difi.no/en/minid](MinID) or something similar. The ssn and password combination is really just something we did to get a unique combination.
+In a real application, the voter registration would of course not work like it does here. The credentials would probably have been verified by [MinID](http://eid.difi.no/en/minid) or something similar. The ssn and password combination is really just something we did to get a unique combination.
 In the backend the ssn and password is hashed with bcrypt, both the salt and the hash result is sent to the Voter contract constructor. In the Voter contract the hash result is rehashed with keccak256. The keccak256 hashing does probably not make the ssn and password any safer, it's actually a relic from an earlier implementation that we forgot to remove. A potential flaw with this implementation is that the hash is supposed to be an unique identifier, but we haven't researched if there is a potential for hash collision. More about the voters user credentials will be covered in [Weaknesses and potential improvements]().
 
 
@@ -48,9 +48,14 @@ Here is an example of an unsuccessful vote, in this case the voter tried to doub
 ![Election results](https://i.imgur.com/c5UICrS.png)
 To see the election results the user has to submit the election contract address, when that's done the results will show up. 
 
-An interesting note is that there is no restriction in the Election contract on when its possible to see the election results. All state variables in a smart contract can be extracted. So by restricting the "getResults" function to only be callable after the election is completed would only make it harder for the common folks to review the ongoing election results (![more on public and private data in smart contracts](http://solidity.readthedocs.io/en/develop/contracts.html#visibility-and-getters)). It is however possible to encrypt the result data in the election contract, but if that isn't done correctly it could certainly create quite a bit of distrust in the election. We have not done enough research to know if this could be done in way that doesn't require trust in the election providers. 
+An interesting note is that there is no restriction in the Election contract on when its possible to see the election results. All state variables in a smart contract can be extracted (![solidity.readthedocs](http://solidity.readthedocs.io/en/develop/contracts.html#visibility-and-getters)). So by restricting the "getResults" function to only be callable after the election is completed would only make it harder for the common folks to review the ongoing election results. It is however possible to encrypt the result data in the election contract, but if that isn't done correctly it could certainly create quite a bit of distrust in the election. We have not done enough research to know if this could be done in way that doesn't require trust in the election providers. 
 
 Due to this it's possible to see the election results as soon as the Election contract is published on the blockchain. If this is a good or bad thing is of course up to discussion, but it would certainly change the voting dynamics...
 
 Here is an unrelated example of how a transaction looks before it has been put into a block by a miner.
 ![Transaction before getting mined](https://i.imgur.com/sWx9asX.png)
+
+
+# References:
+solidity.readthedocs. (n.d). _Visibility and getters_. Localized 03. December 2017, on
+http://solidity.readthedocs.io/en/develop/contracts.html#visibility-and-getters 
