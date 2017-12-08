@@ -1,8 +1,9 @@
-Follow my vote: https://followmyvote.com/
-FMV er et open source prosjekt som har som mål å skape gjennomsiktighet i valg men bevare velgernes anledning til å avgi hemmelig stemme, samtidig som de kan bevise matematisk at valgresultatene er korrekte. 
+We have looked into two projects that are attempting to create a blockchain-based voting system. 
 
-FMV har en annen problemstilling enn oss, men hovedutfordringen er den samme: Sikkerhet. De forsøker å løse dette ved å desentralisere løsningen, slik at angrep må utføres mot hver enkelt bruker. Videre bruker de “elliptic curve cryptography”, som krever at hver bruker får to forskjellige keys som er matematisk relatert til opprettelsen av deres konto. 
+[Follow my vote](https://followmyvote.com/):
+FMV is an open source project with the goal of creating transparency in elections while preserving the voters' possibility to vote secretly, while being able to prove mathematically that the election results are correct.
 
-Polys: https://polys.me/
-Polys er et stemmesystem som kan brukes i mange sammenhenger, alt fra studentvalg til regjeringsvalg. Deres system sikrer brukerens anonymitet, gir beskyttelse mot salg av stemmer og tvungen stemmegivning, og lar brukerne sjekke at deres stemme har blitt lagret i blokkjeden. 
+FMV is not trying to do exactly the same as us, but the primary challenge is the same: security. They try to solve this by decentralizing the solution, so that attacks must be carried out against each individual user. They also use elliptic curve cryptography, which requires each user to get two different keys which are mathematically related to the creation of their account.
 
+[Polys](https://polys.me/):
+Polys is a voting system that can be used in many different circumstances, anything from student elections to government elections. Their system ensures the users' anonymity, protects against sale of votes and coerced voting, and lets the users check that their vote has been stored in the blockchain.
